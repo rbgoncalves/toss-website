@@ -15,7 +15,7 @@ Then open http://localhost:4173.
 ## Files
 
 - `index.html`, `style.css`: the page. Colors mirror the app's `Theme.swift` and follow the system's light or dark mode.
-- `assets/`: images copied from the Toss repo's `docs/`. The icon is scaled down, and the `-narrow` screenshots are crops for phones.
+- `assets/`: images copied from the Toss repo's `docs/`. The demo-mode label and mouse cursor are painted out of the screenshots, so redo that when replacing them. The icon is scaled down, and the `-narrow` screenshots are crops for phones.
 - `deck.js`: the playable "Keep or toss" demo, with made-up files. Without JavaScript, a screenshot shows instead.
 - `.nojekyll`: tells GitHub Pages to serve the files as they are.
 
