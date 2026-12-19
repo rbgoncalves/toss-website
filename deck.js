@@ -25,7 +25,6 @@
   const total = demo.querySelector(".to-toss");
   const status = demo.querySelector(".status");
   const buttons = [...demo.querySelectorAll("[data-act]")];
-  const hint = "";
   let choices = [];
   let busy = false;
 
@@ -44,7 +43,7 @@
     return el;
   };
 
-  const render = (message = hint) => {
+  const render = (message = "") => {
     const i = choices.length;
     const tossed = files.filter((_, n) => choices[n] === "toss");
     const sum = tossed.reduce((mb, file) => mb + file.mb, 0);
@@ -87,6 +86,7 @@
     if (!file || !top) return;
     busy = true;
     const [x, y, turn] = fly[what];
+    if (what !== "skip") top.dataset.lean = what;
     top.style.translate = `${x} ${y}`;
     top.style.rotate = turn;
     top.style.opacity = "0";
@@ -109,12 +109,14 @@
       const dx = e.clientX - start;
       el.style.translate = `${dx}px 0`;
       el.style.rotate = `${dx / 24}deg`;
+      el.dataset.lean = Math.abs(dx) > 90 ? (dx < 0 ? "toss" : "keep") : "";
     };
     const end = (e) => {
       if (start === null) return;
       const dx = e.type === "pointerup" ? e.clientX - start : 0;
       start = null;
       el.classList.remove("dragging");
+      el.dataset.lean = "";
       if (Math.abs(dx) > 90) act(dx < 0 ? "toss" : "keep");
       else el.style.translate = el.style.rotate = "";
     };
