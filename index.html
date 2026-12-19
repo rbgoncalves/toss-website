@@ -11,34 +11,74 @@
   <meta property="og:title" content="Toss: keep or toss your Mac's clutter">
   <meta property="og:description" content="A small, open-source macOS cleanup app. Everything stays on your Mac.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rbgoncalves.github.io/toss-website/">
+  <meta property="og:image" content="https://rbgoncalves.github.io/toss-website/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="deck.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero wrap">
-    <img src="assets/icon.png" width="144" height="144" alt="Toss app icon: a crumpled paper ball with a green trail">
-    <h1>Toss</h1>
-    <p class="lead">Keep or toss: go through your Mac's clutter like a deck of cards.</p>
-    <p class="sub">A small, native macOS app that shows you the actual files and why each one is there.</p>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/icon.png" width="30" height="30" alt="">Toss</a>
+      <nav aria-label="Sections">
+        <a href="#deck">Keep or toss</a>
+        <a href="#finds">What it finds</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="button small primary" href="https://github.com/rbgoncalves/toss">GitHub</a>
+    </div>
+  </header>
+
+  <div class="hero wrap" id="top">
+    <img class="app-icon" src="assets/icon.png" width="128" height="128" alt="Toss app icon: a crumpled paper ball with a green trail">
+    <h1>Your Mac's clutter,<br><span>one card at a time.</span></h1>
+    <p class="sub">Toss is a small, native cleanup app that shows you the actual files, says why each one is there, and lets you decide: keep or toss.</p>
     <p class="actions">
       <a class="button primary" href="https://github.com/rbgoncalves/toss">View on GitHub</a>
-      <a class="button" href="#install">Install from source</a>
+      <a class="button" href="#deck">Try the deck</a>
     </p>
-    <p class="meta">Free and open source · macOS 15 or later</p>
-  </header>
+    <p class="meta">Free and open source · macOS 15 or later · No account</p>
+    <figure class="shot hero-shot">
+      <picture>
+        <source media="(max-width: 560px)" srcset="assets/dev-caches-narrow.jpg" width="610" height="494">
+        <img src="assets/dev-caches.jpg" width="1060" height="700" alt="Toss listing developer caches, each group tagged Safe with its reason, and two build folders selected">
+      </picture>
+    </figure>
+  </div>
 
   <main id="main">
     <section class="wrap" aria-labelledby="deck">
       <h2 id="deck">Keep or toss</h2>
-      <p class="intro">Toss deals your files one at a time, with a preview. Videos and audio play right in the card, and nothing happens until you confirm the summary at the end.</p>
-      <figure class="shot">
-        <picture>
-          <source media="(max-width: 560px)" srcset="assets/keep-or-toss-narrow.jpg" width="560" height="660">
-          <img src="assets/keep-or-toss.jpg" width="1060" height="700" loading="lazy" alt="The Keep or toss card deck showing a photo, with undo, trash and keep buttons and a running total of 627 kB to toss">
-        </picture>
-      </figure>
+      <p class="intro">Toss deals your files one at a time, with a preview. Swipe the card below or use the buttons. Videos and audio play right in the card, and nothing happens until you confirm the summary at the end.</p>
+      <noscript>
+        <figure class="shot">
+          <img src="assets/keep-or-toss.jpg" width="1060" height="700" alt="The Keep or toss card deck showing a photo, with undo, trash and keep buttons and a running total of 627 kB to toss">
+        </figure>
+      </noscript>
+
+      <div class="demo" id="demo" role="group" aria-label="Keep or toss demo" hidden>
+        <div class="demo-bar">
+          <span>Demo</span>
+          <span class="count"></span>
+          <span class="to-toss"></span>
+        </div>
+        <div class="stage"></div>
+        <div class="controls">
+          <button type="button" class="round small" data-act="undo" aria-label="Undo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+          <button type="button" class="round toss" data-act="toss" aria-label="Toss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          <button type="button" class="round keep" data-act="keep" aria-label="Keep"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></button>
+          <button type="button" class="round small" data-act="skip" aria-label="Skip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+        </div>
+        <p class="status" aria-live="polite"></p>
+      </div>
       <ul class="keys" aria-label="Keyboard controls">
         <li><kbd aria-label="Left arrow">←</kbd> toss</li>
         <li><kbd aria-label="Right arrow">→</kbd> keep</li>
@@ -67,22 +107,16 @@
       </div>
 
       <ul class="groups">
-        <li><h3>Screenshots</h3><p>Screenshots older than a month, screen recordings older than a week.</p></li>
-        <li><h3>Images</h3><p>Photos and images left in Downloads or on the Desktop.</p></li>
-        <li><h3>Large files</h3><p>Over 200 MB and not opened in 3 months, plus old iPhone and iPad backups.</p></li>
-        <li><h3>Duplicates</h3><p>Exact copies and similar photos, bursts and retakes. One of each always stays.</p></li>
-        <li><h3>Installers</h3><p><code>.dmg</code> and <code>.pkg</code> files, including ones for apps you already have.</p></li>
-        <li><h3>Archives</h3><p>Ones you already extracted, and ones you never opened.</p></li>
-        <li><h3>Unused apps</h3><p>Not opened in 6 months. Their settings stay.</p></li>
-        <li><h3>Developer caches</h3><p>Build output, package caches and <code>node_modules</code> in inactive projects.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><h3>Screenshots</h3><p>Screenshots older than a month, screen recordings older than a week.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><h3>Images</h3><p>Photos and images left in Downloads or on the Desktop.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="m3 15 3-10h12l3 10M7 16.5h.01"/></svg><h3>Large files</h3><p>Over 200 MB and not opened in 3 months, plus old iPhone and iPad backups.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg><h3>Duplicates</h3><p>Exact copies and similar photos, bursts and retakes. One of each always stays.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>Installers</h3><p><code>.dmg</code> and <code>.pkg</code> files, including ones for apps you already have.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><h3>Archives</h3><p>Ones you already extracted, and ones you never opened.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><h3>Unused apps</h3><p>Not opened in 6 months. Their settings stay.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><h3>Developer caches</h3><p>Build output, package caches and <code>node_modules</code> in inactive projects.</p></li>
       </ul>
 
-      <figure class="shot">
-        <picture>
-          <source media="(max-width: 560px)" srcset="assets/dev-caches-narrow.jpg" width="610" height="494">
-          <img src="assets/dev-caches.jpg" width="1060" height="700" loading="lazy" alt="Toss listing developer caches, each group tagged Safe with its reason, and two build folders selected">
-        </picture>
-      </figure>
     </section>
 
     <section class="wrap" aria-labelledby="photos">
@@ -99,9 +133,9 @@
     <section class="wrap" aria-labelledby="privacy">
       <h2 id="privacy">Private and reversible</h2>
       <ul class="groups three">
-        <li><h3>Stays on your Mac</h3><p>No network calls, no analytics, no account.</p></li>
-        <li><h3>Trash first</h3><p>Files go to the Trash. Deleting right away is opt-in and always confirmed.</p></li>
-        <li><h3>Undo</h3><p><kbd>⌘Z</kbd> puts them back. Nothing is ever selected for you.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><h3>Stays on your Mac</h3><p>No network calls, no analytics, no account.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><h3>Trash first</h3><p>Files go to the Trash. Deleting right away is opt-in and always confirmed.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><h3>Undo</h3><p><kbd>⌘Z</kbd> puts them back. Nothing is ever selected for you.</p></li>
       </ul>
     </section>
 
@@ -118,6 +152,13 @@ open toss/Toss.xcodeproj</code></pre>
         <li>Press <kbd>⌘R</kbd>.</li>
       </ol>
       <p class="note">macOS asks once for access to Downloads. To see everything, including the Trash, give Toss Full Disk Access in System Settings › Privacy &amp; Security. It works without it, with fewer results.</p>
+    </section>
+    <section class="wrap cta" aria-labelledby="cta">
+      <img src="assets/icon.png" width="88" height="88" alt="">
+      <h2 id="cta">Keep what matters. Toss the rest.</h2>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/rbgoncalves/toss">View on GitHub</a>
+      </p>
     </section>
   </main>
 
